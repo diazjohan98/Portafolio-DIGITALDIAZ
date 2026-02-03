@@ -1,0 +1,56 @@
+.loading-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Fondo borroso */
+.loading-container::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+  url('../../../assets/Hero.png'); /* imagen futura del portafolio */
+  background-size: cover;
+  background-position: center;
+  filter: blur(6px); /* 👈 ajusta aquí */
+  transform: scale(1.05); /* evita bordes blancos */
+  z-index: 1;
+}
+
+/* Oscurecer un poco para contraste */
+.loading-container::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 2;
+}
+
+/* Contenido encima del fondo */
+.content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: white;
+}
+
+.spinner-border {
+  width: 3rem;
+  height: 3rem;
+}
+.cursor {
+  display: inline-block;
+  margin-left: 4px;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0% { opacity: 1; }
+  50% { opacity: 0; }
+  100% { opacity: 1; }
+}
